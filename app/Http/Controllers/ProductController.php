@@ -18,7 +18,7 @@ class ProductController extends Controller
 
     public function home()
 {
-    $products = Product::paginate(5);
+    $products = Product::paginate(10);
     return view('index', compact('products'));
 }
 
