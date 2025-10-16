@@ -24,3 +24,8 @@ Route::get('/login', [ProductController::class, 'showLogin'])->name('login');
 Route::post('/login', [ProductController::class, 'login']);
 
 Route::post('/logout', [ProductController::class, 'logout'])->name('logout');
+
+
+Route::get('/product-trash', [ProductController::class, 'trash'])->name('product.trash');
+Route::post('/product-restore/{id}', [ProductController::class, 'restore'])->name('product.restore');
+Route::delete('/product-force-delete/{id}', [ProductController::class, 'forceDelete'])->name('product.forceDelete');

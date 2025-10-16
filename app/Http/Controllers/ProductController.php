@@ -123,5 +123,24 @@ public function edit($id)
         return redirect()->route('login');
     }
     
+public function trash()
+{
+    $deletedProducts = Product::onlyTrashed()->paginate(5);
+    return view('product-trash', compact('deletedProducts'));
+}
 
+public function restore($id)
+{
+    $product = Product::onlyTrashed()->findOrFail($id);
+    $product->restore();
+    return redirect()->route('product.trash')->with('success', 'Product restored successfully!');
+}
+
+
+public function forceDelete($id)
+{
+    $product = Product::onlyTrashed()->findOrFail($id);
+    $product->forceDelete();
+    return redirect()->route('product.trash')->with('success', 'Product permanently deleted!');
+}
 }

@@ -115,6 +115,47 @@
             background-color: #f8d7da;
             color: #721c24;
         }
+        
+.top-buttons {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px; 
+}
+
+/* Trash button styles */
+.trash-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: #e67e22; 
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.trash-btn:hover {
+    background-color: #d35400; 
+}
+
+
+.logout-btn {
+    padding: 10px 18px;
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: linear-gradient(45deg, #c0392b, #a93226);
+}
+
 
         .logout-container {
     position: absolute;
@@ -176,12 +217,15 @@
 </head>
 <body>
 
-<div class="logout-container">
+<div class="top-buttons">
+    <a href="{{ route('product.trash') }}" class="trash-btn">🗑 Trash</a>
+
     <form action="{{ route('logout') }}" method="POST">
         @csrf
         <button type="submit" class="logout-btn">Logout</button>
     </form>
 </div>
+
 
 @if(session('success'))
     <div class="alert alert-success">
