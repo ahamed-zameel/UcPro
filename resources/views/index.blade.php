@@ -171,6 +171,36 @@
     color: #666;
     cursor: not-allowed;
 }
+.search-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.search-container input[type="text"] {
+    width: 300px;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px 0 0 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-container button {
+    padding: 10px 16px;
+    border: none;
+    background-color: #1abc9c;
+    color: white;
+    font-weight: bold;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-container button:hover {
+    background-color: #16a085;
+}
 
     </style>
 </head>
@@ -196,6 +226,12 @@
 @endif
 
 <h1>Product List</h1>
+<div class="search-container">
+    <form action="{{ route('index') }}" method="GET">
+        <input type="text" name="search" placeholder="Search products by name..." value="{{ request('search') }}">
+        <button type="submit">Search</button>
+    </form>
+</div>
 
 <table>
     <tr>

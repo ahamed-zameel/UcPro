@@ -16,11 +16,20 @@ class ProductController extends Controller
         return view('welcome');
     }
 
-    public function home()
+    public function home(Request $request)
 {
-    $products = Product::paginate(5);
-    return view('index', compact('products'));
+    $query = Product::query();
+
+  
+    if ($request->has('search') && $request->search != '') {
+        $query->where('name', 'LIKE', '%' . $request->search . '%');
+    }
+
+    $products = $query->paginate(5)->withQueryString();
+
+    return view('index', compact('products','request'));
 }
+
 
 
 public function productadd(Request $request)
